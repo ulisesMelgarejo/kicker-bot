@@ -59,7 +59,7 @@ client.on('interactionCreate', async interaction => {
 
             // Enviar un mensaje privado al usuario con la invitación
             try {
-                await user.send(`Has sido expulsado del servidor por inactividad de más de 60 días, pero puedes volver usando esta invitación: ${invite.url}`);
+                await user.send(`Has sido expulsado del servidor de SOM por inactividad de más de 60 días, pero puedes volver usando esta invitación: ${invite.url}`);
                 await interaction.followUp({ content: `Mensaje privado enviado a ${user.tag}.`, ephemeral: true });
             } catch (error) {
                 console.error(`No se pudo enviar el mensaje a ${user.tag}.`);
