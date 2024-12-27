@@ -1,7 +1,7 @@
 const { Client, GatewayIntentBits, SlashCommandBuilder } = require('discord.js');
 require('dotenv').config();
 
-const token = process.env.TOKEN
+const token = process.env.TOKEN;
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers] });
 
@@ -51,9 +51,9 @@ client.on('interactionCreate', async interaction => {
             // Responder inmediatamente a la interacción
             await interaction.reply({ content: `Expulsando a ${user.tag}...`, ephemeral: true });
 
-            // Crear una invitación al servidor
+            // Crear una invitación al servidor con una duración de 7 días
             const invite = await interaction.guild.invites.create(interaction.channel.id, {
-                maxAge: 86400, // 1 día
+                maxAge: 604800, // 7 días en segundos
                 maxUses: 1
             });
 
@@ -68,9 +68,9 @@ client.on('interactionCreate', async interaction => {
 
             // Expulsar al usuario
             await member.kick();
-            console.log(`${user.tag} ha sido expulsado.`);
+            await interaction.followUp({ content: `${user.tag} ha sido expulsado.`, ephemeral: true });
         } else {
-            await interaction.editReply({ content: 'No se pudo expulsar al usuario.', ephemeral: true });
+            await interaction.reply({ content: 'No se pudo expulsar al usuario.', ephemeral: true });
         }
     }
 });
