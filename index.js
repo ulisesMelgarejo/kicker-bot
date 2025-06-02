@@ -53,13 +53,13 @@ client.on('interactionCreate', async interaction => {
 
             // Crear una invitación al servidor con una duración de 7 días
             const invite = await interaction.guild.invites.create(interaction.channel.id, {
-                maxAge: 604800, // 7 días en segundos
-                maxUses: 1
+                maxAge: 172800, // 2 días en segundos
+                maxUses: 40
             });
 
             // Enviar un mensaje privado al usuario con la invitación
             try {
-                await user.send(`Has sido expulsado del servidor de SOM por inactividad de más de 60 días, pero puedes volver usando esta invitación: ${invite.url}`);
+                await user.send(`Has sido expulsado del servidor de SOM por inactividad, pero puedes volver usando esta invitación: ${invite.url}`);
                 await interaction.followUp({ content: `Mensaje privado enviado a ${user.tag}.`, ephemeral: true });
             } catch (error) {
                 console.error(`No se pudo enviar el mensaje a ${user.tag}.`);
